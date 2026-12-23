@@ -27,12 +27,22 @@ hl.window_rule({
 })
 
 -- Scratchpad terminal (Super+S); started the first time it is opened
-hl.workspace_rule({ workspace = "special:scratch", on_created_empty = "kitty --class scratch" })
+hl.workspace_rule({ workspace = "special:scratch", on_created_empty = "kitty --config ~/.config/kitty/float.conf --class scratch" })
 hl.window_rule({
     name   = "scratch",
     match  = { class = "scratch" },
     float  = true,
     size   = "monitor_w*0.7 monitor_h*0.6",
+    center = true,
+})
+
+-- AI panel (Super+A); same idea
+hl.workspace_rule({ workspace = "special:ai", on_created_empty = "kitty --config ~/.config/kitty/float.conf --class ai -e ~/.config/hypr/scripts/ai.py" })
+hl.window_rule({
+    name   = "ai",
+    match  = { class = "ai" },
+    float  = true,
+    size   = "monitor_w*0.5 monitor_h*0.6",
     center = true,
 })
 

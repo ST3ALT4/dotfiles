@@ -31,7 +31,7 @@ def sh(cmd):
 
 
 def tui(*cmd, hold=False):
-    spawn("kitty", "--class", "tui", *(["--hold"] if hold else []), "-e", *cmd)
+    spawn("kitty", "--config", os.path.expanduser("~/.config/kitty/float.conf"), "--class", "tui", *(["--hold"] if hold else []), "-e", *cmd)
 
 
 def notify(title, body=""):
@@ -46,7 +46,7 @@ def pick(labels, hint, width=40):
         empty = False
     r = subprocess.run(
         ["fuzzel", "--dmenu", "--index", "--only-match", "--placeholder", hint,
-         "--width", str(width), "--lines", str(min(len(labels), 14))],
+         "--width", str(width), "--lines", str(min(len(labels), 15))],
         input="\n".join(l.replace("\n", " ") for l in labels), capture_output=True, text=True)
     s = r.stdout.strip()
     return int(s) if s.isdigit() and not empty else None
@@ -78,6 +78,7 @@ def main():
         ("Wifi", wifi),
         ("Bluetooth", bluetooth),
         ("Audio", audio),
+        ("AI panel", lambda: spawn("hyprctl", "dispatch", 'hl.dsp.workspace.toggle_special("ai")')),
         ("Focus mode", lambda: spawn(f"{SCRIPTS}/focus.sh")),
         ("Keybinds", keys),
         ("System monitor", lambda: tui("btop")),

@@ -17,8 +17,9 @@ hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(scripts .. "/menu.py"), { descrip
 hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd(scripts .. "/menu.py keys"), { description = "Keybinds" })
 hl.bind(mainMod .. " + Tab",   hl.dsp.exec_cmd(scripts .. "/menu.py windows"), { description = "Switch window" })
 
--- Scratchpad terminal & focus mode
+-- Scratchpad terminal, AI panel & focus mode
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("scratch"), { description = "Scratchpad terminal" })
+hl.bind(mainMod .. " + A", hl.dsp.workspace.toggle_special("ai"), { description = "AI panel" })
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(scripts .. "/focus.sh"), { description = "Focus mode" })
 
 -- Vim-Style Window Focus
@@ -47,18 +48,19 @@ for i = 1, 10 do
 end
 
 -- Volume Controls (Fn keys + Mod fallbacks)
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("pamixer -i 5 && notify-send -h int:value:$(pamixer --get-volume) ' Volume' -t 1000"), { repeating = true, description = "Volume up" })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("pamixer -d 5 && notify-send -h int:value:$(pamixer --get-volume) ' Volume' -t 1000"), { repeating = true, description = "Volume down" })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("pamixer -t && notify-send \" $(pamixer --get-mute && echo Muted || echo Unmuted)\" -t 1000"), { description = "Mute" })
-hl.bind(mainMod .. " + bracketright", hl.dsp.exec_cmd("pamixer -i 5"), { repeating = true, description = "Volume up" })
-hl.bind(mainMod .. " + bracketleft", hl.dsp.exec_cmd("pamixer -d 5"), { repeating = true, description = "Volume down" })
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("pamixer -t"), { description = "Mute" })
+local osd = scripts .. "/osd.sh"
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(osd .. " volume up"), { repeating = true, description = "Volume up" })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(osd .. " volume down"), { repeating = true, description = "Volume down" })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd(osd .. " volume mute"), { description = "Mute" })
+hl.bind(mainMod .. " + bracketright", hl.dsp.exec_cmd(osd .. " volume up"), { repeating = true, description = "Volume up" })
+hl.bind(mainMod .. " + bracketleft", hl.dsp.exec_cmd(osd .. " volume down"), { repeating = true, description = "Volume down" })
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(osd .. " volume mute"), { description = "Mute" })
 
 -- Brightness Controls (Fn keys + Mod fallbacks)
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set +5% && notify-send -h int:value:$(brightnessctl -m | awk -F, '{print substr($4,1,length($4)-1)}') '󰃠 Brightness' -t 1000"), { repeating = true, description = "Brightness up" })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%- && notify-send -h int:value:$(brightnessctl -m | awk -F, '{print substr($4,1,length($4)-1)}') '󰃠 Brightness' -t 1000"), { repeating = true, description = "Brightness down" })
-hl.bind(mainMod .. " + apostrophe", hl.dsp.exec_cmd("brightnessctl set +5%"), { repeating = true, description = "Brightness up" })
-hl.bind(mainMod .. " + semicolon", hl.dsp.exec_cmd("brightnessctl set 5%-"), { repeating = true, description = "Brightness down" })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(osd .. " brightness up"), { repeating = true, description = "Brightness up" })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(osd .. " brightness down"), { repeating = true, description = "Brightness down" })
+hl.bind(mainMod .. " + apostrophe", hl.dsp.exec_cmd(osd .. " brightness up"), { repeating = true, description = "Brightness up" })
+hl.bind(mainMod .. " + semicolon", hl.dsp.exec_cmd(osd .. " brightness down"), { repeating = true, description = "Brightness down" })
 
 -- Media Playback
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { description = "Play / pause" })

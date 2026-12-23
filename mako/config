@@ -22,8 +22,21 @@ text-color=#a39a88
 border-color=#e0a030
 default-timeout=0
 
+# volume / brightness (hypr/scripts/osd.sh)
+[app-name=osd]
+anchor=bottom-center
+width=240
+outer-margin=0,0,48
+text-alignment=center
+format=<b>%s</b>
+progress-color=over #2a2926
+history=0
+
 [mode=focus]
 invisible=1
 
 [mode=focus urgency=critical]
+invisible=0
+
+[mode=focus app-name=osd]
 invisible=0
