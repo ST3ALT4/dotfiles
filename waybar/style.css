@@ -42,6 +42,15 @@ window#waybar {
 }
 #workspaces button.urgent { color: #e0a030; border-bottom: 1px solid #e0a030; }
 
+/* active key mode (RESIZE, POWER) */
+#submap {
+  padding: 0 8px;
+  margin-left: 8px;
+  background: #e0a030;
+  color: #0b0b0d;
+  font-weight: 700;
+}
+
 #clock {
   color: #f1e2c6;
   font-weight: 700;

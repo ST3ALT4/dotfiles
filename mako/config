@@ -21,3 +21,9 @@ text-color=#a39a88
 [urgency=critical]
 border-color=#e0a030
 default-timeout=0
+
+[mode=focus]
+invisible=1
+
+[mode=focus urgency=critical]
+invisible=0

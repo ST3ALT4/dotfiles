@@ -9,7 +9,8 @@
     "spacing": 0,
 
     "modules-left": [
-        "hyprland/workspaces"
+        "hyprland/workspaces",
+        "hyprland/submap"
     ],
     "modules-center": [
         "clock"
@@ -26,6 +27,13 @@
         "disable-scroll": false,
         "format": "{name}",
         "on-click": "activate"
+    },
+
+    "hyprland/submap": {
+        "format": "{}",
+        "min-length": 8,
+        "align": 0.5,
+        "tooltip": false
     },
 
     "clock": {

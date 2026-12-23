@@ -45,4 +45,5 @@ hl.animation({ leaf = "windowsOut",  enabled = true, speed = 2, bezier = "easeOu
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 2, bezier = "easeOutQuint" })
 hl.animation({ leaf = "border",      enabled = true, speed = 2, bezier = "easeOutQuint" })
 hl.animation({ leaf = "fade",        enabled = true, speed = 2, bezier = "easeOutQuint" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 2, bezier = "easeOutQuint", style = "slidevert" })
 hl.animation({ leaf = "workspaces",  enabled = true, speed = 2, bezier = "easeOutQuint", style = "slide" })

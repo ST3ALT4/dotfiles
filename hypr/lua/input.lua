@@ -1,6 +1,12 @@
 -- Keyboard & Touchpad Input
 
 hl.config({
+    -- keyboard first: the pointer gets out of the way
+    cursor = {
+        hide_on_key_press = true,
+        inactive_timeout  = 5,
+    },
+
     input = {
         kb_layout = "us",
         follow_mouse = 1,
