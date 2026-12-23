@@ -1,0 +1,45 @@
+# Ink & Paper
+format = """
+$directory\
+$git_branch$git_status\
+$cmd_duration\
+$line_break\
+$character"""
+
+[character]
+success_symbol = "[›](bold #f1e2c6)"
+error_symbol = "[›](bold #c0503c)"
+vimcmd_symbol = "[‹](bold #e0a030)"
+
+[directory]
+style = "#f1e2c6"
+truncation_length = 4
+truncate_to_repo = true
+format = "[$path]($style) "
+
+[git_branch]
+symbol = ""
+style = "#a39a88"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#6b665c"
+format = "([$all_status$ahead_behind]($style) )"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+modified = "~"
+staged = "+"
+untracked = "?"
+deleted = "x"
+
+[cmd_duration]
+min_time = 2000
+format = "[$duration]($style) "
+style = "#6b665c"
+
+[jobs]
+symbol = "&"
+style = "#e0a030"
+
+[time]
+disabled = true

@@ -1,0 +1,11 @@
+# ==============================================================================
+# greetd Configuration — ArchWiki / Upstream Standard
+# /etc/greetd/config.toml
+# ==============================================================================
+
+[terminal]
+vt = 1
+
+[default_session]
+command = "tuigreet --time --remember --remember-user-session --asterisks --greeting '  arch  ·  hyprland  ' --cmd Hyprland"
+user = "greeter"

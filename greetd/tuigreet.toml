@@ -1,0 +1,83 @@
+# ==============================================================================
+# tuigreet Configuration — Ink & Paper
+# /etc/greetd/tuigreet.toml
+# ==============================================================================
+
+[general]
+debug = false
+
+[session]
+# Only Wayland sessions exist on this system (Hyprland)
+sessions_dirs = ["/usr/share/wayland-sessions"]
+
+[display]
+show_time      = true
+time_format    = "%H:%M  ·  %A, %d %B"
+show_title     = false
+issue          = false
+battery        = true
+align_greeting = "center"
+
+[terminal]
+cols = 80
+rows = 24
+
+[[outputs]]
+connector = "eDP-1"
+primary   = true
+enabled   = true
+
+[remember]
+username        = true
+session         = false
+user_session    = true   # remember per-user last session
+
+[user_menu]
+enabled  = true
+min_uid  = 1000
+max_uid  = 60000
+
+[secret]
+mode       = "characters"
+characters = "·"
+
+[layout]
+width             = 58
+window_padding    = 1
+container_padding = 1
+prompt_padding    = 1
+
+[layout.widgets]
+time_position    = "default"
+status_position  = "default"
+battery_position = "left"
+
+[layout.widgets.status_bar]
+show_reset          = false
+show_command        = false
+show_session        = true
+show_power          = true
+show_background     = false
+show_session_status = true   # shows active session name inline
+show_caps_lock      = true
+
+[power]
+use_setsid = true
+
+[keybindings]
+sessions   = 3
+power      = 12
+background = 4
+
+[theme]
+# Gruvbox Dark — warm, calm, personal
+border    = "#3c3836"
+title     = "#a89984"
+time      = "#928374"
+text      = "#ebdbb2"
+greet     = "#d5c4a1"
+prompt    = "#7c6f64"
+input     = "#fbf1c7"
+action    = "#504945"
+button    = "#a89984"
+container = "#0c0e12"

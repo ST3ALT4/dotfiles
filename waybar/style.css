@@ -1,0 +1,60 @@
+/* Ink & Paper — see ../PALETTE.md. One flat strip, type-only hierarchy. */
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+window#waybar {
+  background: #0b0b0d;
+  color: #a39a88;
+  border-bottom: 1px solid #2a2926;
+}
+
+.modules-left, .modules-center, .modules-right { background: transparent; }
+.modules-left  { padding-left: 8px; }
+.modules-right { padding-right: 8px; }
+
+#workspaces, #clock, #tray, #pulseaudio, #network, #battery {
+  padding: 0 8px;
+  margin: 0;
+  background: transparent;
+}
+
+/* workspaces: numerals; focused = paper + underline rule */
+#workspaces { padding: 0; }
+#workspaces button {
+  all: unset;
+  padding: 0 8px;
+  color: #6b665c;
+}
+#workspaces button:hover { color: #f1e2c6; }
+#workspaces button.active {
+  color: #f1e2c6;
+  font-weight: 700;
+  border-bottom: 1px solid #f1e2c6;
+}
+#workspaces button.urgent { color: #e0a030; border-bottom: 1px solid #e0a030; }
+
+#clock {
+  color: #f1e2c6;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+#tray { color: #6b665c; }
+#pulseaudio, #network, #battery { color: #a39a88; }
+#pulseaudio:hover, #network:hover, #battery:hover { color: #f1e2c6; }
+#pulseaudio.muted, #network.disconnected { color: #6b665c; }
+#battery.charging, #battery.plugged { color: #f1e2c6; }
+#battery.warning { color: #e0a030; }
+#battery.critical { color: #c0503c; font-weight: 700; }
+
+tooltip { background: #0b0b0d; border: 1px solid #2a2926; }
+tooltip label { color: #f1e2c6; }

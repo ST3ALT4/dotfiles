@@ -1,0 +1,2 @@
+nixpkgs_channel = "nixos-25.05"
+create_envrc = true

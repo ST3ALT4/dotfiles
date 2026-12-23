@@ -1,0 +1,83 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "margin-bottom": 0,
+    "spacing": 0,
+
+    "modules-left": [
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "tray",
+        "pulseaudio",
+        "network",
+        "battery"
+    ],
+
+    "hyprland/workspaces": {
+        "all-outputs": true,
+        "disable-scroll": false,
+        "format": "{name}",
+        "on-click": "activate"
+    },
+
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%a %d %b %Y}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "format": {
+                "months":   "<b>{}</b>",
+                "days":     "{}",
+                "weekdays": "<b>{}</b>",
+                "today":    "<b><u>{}</u></b>"
+            }
+        }
+    },
+
+    "tray": {
+        "spacing": 8,
+        "icon-size": 13
+    },
+
+    "pulseaudio": {
+        "format": "VOL {volume}",
+        "format-muted": "VOL MUTE",
+        "tooltip": true,
+        "tooltip-format": "{desc}",
+        "on-click": "kitty -e pulsemixer",
+        "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +2%",
+        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -2%"
+    },
+
+    "network": {
+        "interval": 3,
+        "format-wifi": "NET {signalStrength}",
+        "format-ethernet": "NET ETH",
+        "format-disconnected": "NET OFF",
+        "tooltip": true,
+        "tooltip-format": "{essid} ({signalStrength}%)\n{ipaddr}",
+        "on-click": "kitty -e nmtui"
+    },
+
+    "battery": {
+        "states": {
+            "warning": 25,
+            "critical": 10
+        },
+        "format": "BAT {capacity}",
+        "format-charging": "BAT {capacity}+",
+        "format-plugged": "BAT {capacity}=",
+        "tooltip": true,
+        "tooltip-format": "{timeTo} · {power:.1f}W"
+    }
+}
