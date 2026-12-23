@@ -13,7 +13,7 @@
 --     },
 --     roles = {
 --       main = "small",
---       fast = { model = "tiny", reasoning_effort = "off", lifeline = "idle_ttl", idle_ttl_secs = 120 },
+--       fast = { model = "tiny", reasoning_effort = "off", after = "keep_warm", keep_warm_secs = 120 },
 --     },
 --   })
 --

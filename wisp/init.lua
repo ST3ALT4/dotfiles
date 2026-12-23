@@ -7,7 +7,7 @@ require("profiles")
 
 wisp.setup({
   -- "daily_driver": this machine stays responsive; no model runs locally.
-  profile = "daily_driver",
+  machine = "daily_driver",
 
   -- 1. Where models run: the NUC (`nix`) serves llama-server on its Tailscale IP.
   backends = {
@@ -35,13 +35,13 @@ wisp.setup({
   -- 3. Who does what.
   roles = {
     main = "agentic",
-    -- With a local small model: main = "small", advisor = { model = "agentic", on = { "ask", "stuck" } },
+    -- With a local small model: main = "small", assistant = { model = "agentic", when = { "ask", "stuck" } },
     -- Custom role on the NUC's 4B; Lua decides when to use it (lua/router.lua, wisp.infer).
     fast = { model = "fast", reasoning_effort = "off" },
   },
 
   -- Active defaults (uncomment to customize; hover any field in your editor or run `wisp config show`):
-  -- resources = { max_swap_used_mib = 512 },
+  -- machine = { preset = "daily_driver", max_swap_used_mib = 512 },  -- instead of the line at the top
   -- agent = { max_steps = 8, auto_approve = false },
   -- verify = { auto_verify = true, lsp_diagnostics = true },
   -- ide = { adapter = "auto", max_diagnostics = 15, interactive_approval = true },
