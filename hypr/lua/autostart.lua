@@ -19,9 +19,6 @@ hl.on("hyprland.start", function()
     -- Clipboard history
     hl.exec_cmd("wl-paste --watch cliphist store")
 
-    -- Night light (wlsunset)
-    hl.exec_cmd("wlsunset -l 20.0 -L 77.0 -t 3500 -T 6500")
-
     -- Native Hyprland idle daemon
     hl.exec_cmd("hypridle")
 end)
