@@ -3,7 +3,8 @@
 hl.on("hyprland.start", function()
     -- Sync systemd/dbus environment
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+    -- (the polkit agent is a user service that needs that environment first)
+    hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP && systemctl --user start hyprpolkitagent")
 
     -- Wallpaper (palneThroughCloud.jpg)
     hl.exec_cmd("swaybg -i ~/wallpaper/palneThroughCloud.jpg -m fill")
@@ -11,9 +12,6 @@ hl.on("hyprland.start", function()
     -- Dedicated Waybar Profile & Notifications
     hl.exec_cmd("waybar")
     hl.exec_cmd("mako")
-
-    -- Polkit agent
-    hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
 
     -- Bluetooth: rfkill-block radio after 10 min with nothing connected
     hl.exec_cmd("~/.config/hypr/scripts/bluetooth.sh watch")
