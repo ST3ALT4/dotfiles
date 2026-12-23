@@ -1,6 +1,6 @@
 # ==============================================================================
 # tuigreet Configuration — Ink & Paper
-# /etc/greetd/tuigreet.toml
+# /etc/tuigreet/config.toml  (the path tuigreet 0.11 reads)
 # ==============================================================================
 
 [general]
@@ -17,15 +17,6 @@ show_title     = false
 issue          = false
 battery        = true
 align_greeting = "center"
-
-[terminal]
-cols = 80
-rows = 24
-
-[[outputs]]
-connector = "eDP-1"
-primary   = true
-enabled   = true
 
 [remember]
 username        = true
@@ -70,14 +61,14 @@ power      = 12
 background = 4
 
 [theme]
-# Gruvbox Dark — warm, calm, personal
-border    = "#3c3836"
-title     = "#a89984"
-time      = "#928374"
-text      = "#ebdbb2"
-greet     = "#d5c4a1"
-prompt    = "#7c6f64"
-input     = "#fbf1c7"
-action    = "#504945"
-button    = "#a89984"
-container = "#0c0e12"
+# Ink & Paper (see PALETTE.md). The Linux console rounds these to its 16 colours.
+border    = "#2a2926"
+title     = "#6b665c"
+time      = "#a39a88"
+text      = "#f1e2c6"
+greet     = "#f1e2c6"
+prompt    = "#a39a88"
+input     = "#e0a030"
+action    = "#6b665c"
+button    = "#f1e2c6"
+container = "#0b0b0d"

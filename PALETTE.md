@@ -17,5 +17,5 @@ one signal colour used only for focus / match / urgency.
 | error       | `#c0503c` |
 | ok          | `#8a9a6a` |
 
-Grid: gaps 8, bar height 28, paddings multiples of 4. Motion: ~150ms easeOutQuint.
+Grid: gaps 8, bar height 28, paddings multiples of 4. Motion: short springs and slides on AC, none on battery (hypr/lua/effects.lua).
 Live configs in ~/.config are plain copies: edit here, then run `./sync.sh`.

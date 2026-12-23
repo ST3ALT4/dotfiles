@@ -16,6 +16,9 @@ hl.on("hyprland.start", function()
     -- Bluetooth: rfkill-block radio after 10 min with nothing connected
     hl.exec_cmd("~/.config/hypr/scripts/bluetooth.sh watch")
 
+    -- Richer effects on AC, minimal on battery
+    hl.exec_cmd("~/.config/hypr/scripts/power-effects.sh")
+
     -- Clipboard history
     hl.exec_cmd("wl-paste --watch cliphist store")
 

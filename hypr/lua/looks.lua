@@ -16,14 +16,9 @@ hl.config({
 
     decoration = {
         rounding = 0,
-        dim_inactive = true,
         dim_strength = 0.15,
         blur = { enabled = false },
         shadow = { enabled = false },
-    },
-
-    animations = {
-        enabled = true,
     },
 
     dwindle = {
@@ -37,13 +32,5 @@ hl.config({
     },
 })
 
--- One curve, short durations (speed is in 100ms units)
+-- Shared curve; the animations themselves live in effects.lua
 hl.curve("easeOutQuint", { type = "bezier", points = { {0.23, 1}, {0.32, 1} } })
-
-hl.animation({ leaf = "windowsIn",   enabled = true, speed = 2, bezier = "easeOutQuint", style = "slide" })
-hl.animation({ leaf = "windowsOut",  enabled = true, speed = 2, bezier = "easeOutQuint", style = "slide" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 2, bezier = "easeOutQuint" })
-hl.animation({ leaf = "border",      enabled = true, speed = 2, bezier = "easeOutQuint" })
-hl.animation({ leaf = "fade",        enabled = true, speed = 2, bezier = "easeOutQuint" })
-hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 2, bezier = "easeOutQuint", style = "slidevert" })
-hl.animation({ leaf = "workspaces",  enabled = true, speed = 2, bezier = "easeOutQuint", style = "slide" })
