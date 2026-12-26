@@ -14,20 +14,18 @@ hl.window_rule({
     float = true,
 })
 
-hl.window_rule({
-    name  = "pavucontrol",
-    match = { class = "org.pulseaudio.pavucontrol" },
-    float = true,
-})
+-- Terminals that start the first time their special workspace is opened
+local float_term = "kitty --config ~/.config/kitty/float.conf"
+local on_open = {
+    ["special:scratch"] = float_term .. " --class scratch",                               -- Super+S
+    ["special:ai"]      = float_term .. " --class ai -e ~/.config/hypr/scripts/ai.py",    -- Super+A
+}
+hl.on("workspace.created", function(ws)
+    local cmd = ws and on_open[ws.name]
+    if cmd and ws.is_empty then hl.exec_cmd(cmd) end
+end)
 
-hl.window_rule({
-    name  = "pavucontrol-alt",
-    match = { class = "pavucontrol" },
-    float = true,
-})
-
--- Scratchpad terminal (Super+S); started the first time it is opened
-hl.workspace_rule({ workspace = "special:scratch", on_created_empty = "kitty --config ~/.config/kitty/float.conf --class scratch" })
+-- Scratchpad terminal
 hl.window_rule({
     name   = "scratch",
     match  = { class = "scratch" },
@@ -36,8 +34,7 @@ hl.window_rule({
     center = true,
 })
 
--- AI panel (Super+A); same idea
-hl.workspace_rule({ workspace = "special:ai", on_created_empty = "kitty --config ~/.config/kitty/float.conf --class ai -e ~/.config/hypr/scripts/ai.py" })
+-- AI panel
 hl.window_rule({
     name   = "ai",
     match  = { class = "ai" },

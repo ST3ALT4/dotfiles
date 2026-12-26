@@ -1,4 +1,4 @@
--- Ink & Paper: hard edges, 1px rules, no blur/shadow/gradient (see ../PALETTE.md)
+-- Ink & Paper: hard edges, 1px rules, no blur/shadow/gradient (see PALETTE.md)
 
 hl.config({
     general = {
@@ -7,7 +7,6 @@ hl.config({
         border_size = 1,
         col = {
             active_border   = "rgb(f1e2c6)",
-
             inactive_border = "rgb(2a2926)",
         },
         layout = "dwindle",

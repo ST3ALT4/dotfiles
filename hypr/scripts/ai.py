@@ -80,7 +80,7 @@ def status(roles):
     colour = {"ready": "32", "loading": "33"}
     for role, (state, ms) in states.items():
         extra = mute(f"{ms} ms") if ms is not None else ""
-        print(f"  {dim(f'{role:<10}')}{roles[role]['model']:<26}{c(colour.get(state, '31'), f'{state:<10}')}{extra}")
+        print(f"  {dim(f'{role:<10}')}{roles[role]['model'] or '(no model set)':<26}{c(colour.get(state, '31'), f'{state:<10}')}{extra}")
     down = {urlsplit(roles[r]["url"]).hostname for r, (s, _) in states.items() if s == "offline"}
     if down:
         for name, why in last_seen(down).values():
