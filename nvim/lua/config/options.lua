@@ -3,12 +3,10 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 vim.o.background = "dark"
-vim.o.backup = false
 vim.o.expandtab = true
 vim.o.hlsearch = false
 vim.o.ignorecase = true
 vim.o.smartcase = true
-vim.o.incsearch = true
 vim.o.number = true
 vim.o.scrolloff = 8
 vim.o.shiftwidth = 4

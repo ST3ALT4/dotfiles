@@ -12,9 +12,6 @@ local function set_nowrap()
 	vim.keymap.set("n", "k", "k")
 end
 
--- Clear search highlights
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlights" })
-
 -- Centered scrolling & search
 vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Half-page down (centered)" })
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Half-page up (centered)" })

@@ -1,5 +1,2 @@
 *.log
 *.bak
-node_modules/
-opencode/service.json
-opencode/cli.json

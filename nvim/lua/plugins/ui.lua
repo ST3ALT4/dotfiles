@@ -11,14 +11,12 @@ require("noice").setup({
 		override = {
 			["vim.lsp.util.convert_input_to_markdown_lines"] = true,
 			["vim.lsp.util.stylize_markdown"] = true,
-			["cmp.entry.get_documentation"] = true,
 		},
 	},
 	presets = {
 		bottom_search = true,
 		command_palette = true,
 		long_message_to_split = true,
-		inc_rename = false,
 		lsp_doc_border = true,
 	},
 })
@@ -74,11 +72,9 @@ require("lualine").setup({
 		lualine_y = { "progress" },
 		lualine_z = { "location" },
 	},
-	tabline = {},
 	inactive_sections = {
 		lualine_c = { { "filename", path = 1, file_status = true } },
 	},
-	extensions = {},
 })
 
 vim.diagnostic.config({
@@ -92,10 +88,7 @@ vim.diagnostic.config({
 
 require("bufferline").setup({
 	options = {
-		mode = "buffers",
 		separator_style = { "", "" },
-		show_buffer_close_icons = true,
-		show_close_icon = true,
 	},
 })
 

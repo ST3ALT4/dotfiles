@@ -2,10 +2,6 @@
     "layer": "top",
     "position": "top",
     "height": 28,
-    "margin-top": 0,
-    "margin-left": 0,
-    "margin-right": 0,
-    "margin-bottom": 0,
     "spacing": 0,
 
     "modules-left": [
@@ -24,7 +20,6 @@
 
     "hyprland/workspaces": {
         "all-outputs": true,
-        "disable-scroll": false,
         "format": "{name}",
         "on-click": "activate"
     },
@@ -60,7 +55,6 @@
     "pulseaudio": {
         "format": "VOL {volume}",
         "format-muted": "VOL MUTE",
-        "tooltip": true,
         "tooltip-format": "{desc}",
         "on-click": "kitty -e pulsemixer",
         "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +2%",
@@ -72,7 +66,6 @@
         "format-wifi": "NET {signalStrength}",
         "format-ethernet": "NET ETH",
         "format-disconnected": "NET OFF",
-        "tooltip": true,
         "tooltip-format": "{essid} ({signalStrength}%)\n{ipaddr}",
         "on-click": "kitty -e nmtui"
     },
@@ -85,7 +78,6 @@
         "format": "BAT {capacity}",
         "format-charging": "BAT {capacity}+",
         "format-plugged": "BAT {capacity}=",
-        "tooltip": true,
         "tooltip-format": "{timeTo} · {power:.1f}W"
     }
 }

@@ -36,10 +36,3 @@ deleted = "x"
 min_time = 2000
 format = "[$duration]($style) "
 style = "#6b665c"
-
-[jobs]
-symbol = "&"
-style = "#e0a030"
-
-[time]
-disabled = true
