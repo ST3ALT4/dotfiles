@@ -2,14 +2,14 @@
 -- LuaLS type-checking and hover documentation are configured via `.luarc.json` + `lua/wisp_meta.lua`.
 -- Run `wisp config show` anytime to inspect every resolved default and active profile setting.
 
--- Register explicit built-in presets ("daily_driver", "pure_ai", "eco") with descriptions.
+-- Register explicit built-in presets ("daily_driver", "max", "eco") with descriptions.
 require("profiles")
 
 wisp.setup({
   -- "daily_driver": this machine stays responsive; no model runs locally.
   machine = "daily_driver",
 
-  -- 1. Where models run: the NUC (`nix`) serves llama-server on its Tailscale IP.
+  -- 1. Where models run: the NUC (`nix`) serves llama-server over Tailscale (MagicDNS name).
   backends = {
     nix = { kind = "llama_cpp", url = "http://nix:8080" },       -- Qwen3.5-35B-A3B
     nix_fast = { kind = "llama_cpp", url = "http://nix:8081" },  -- Qwen3.5-4B
@@ -42,9 +42,9 @@ wisp.setup({
 
   -- Active defaults (uncomment to customize; hover any field in your editor or run `wisp config show`):
   -- machine = { preset = "daily_driver", max_swap_used_mib = 512 },  -- instead of the line at the top
-  -- agent = { max_steps = 8, auto_approve = false },
+  -- agent = { max_steps = 50, auto_approve = false },  -- no step limit unless you set one
   -- verify = { auto_verify = true, lsp_diagnostics = true },
-  -- ide = { adapter = "auto", max_diagnostics = 15, interactive_approval = true },
+  -- ide = { enabled = true, max_diagnostics = 15, interactive_approval = true },
 })
 
 -- Routing/compaction policy in Lua (leaf tasks + summaries -> `fast` on the NUC).
