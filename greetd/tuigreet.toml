@@ -24,7 +24,7 @@ session         = false
 user_session    = true   # remember per-user last session
 
 [user_menu]
-enabled  = true
+enabled  = false  # with one user, this plus remember.username logs in twice and breaks the greetd connection
 min_uid  = 1000
 max_uid  = 60000
 
