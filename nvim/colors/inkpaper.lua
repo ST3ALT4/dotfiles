@@ -51,6 +51,9 @@ local groups = {
 	-- plugins
 	TelescopeNormal = { bg = c.ink }, TelescopeBorder = { fg = c.rule, bg = c.ink },
 	TelescopeSelection = { fg = c.ink, bg = c.paper }, TelescopeMatching = { fg = c.signal, bold = true },
+	OilGitStatusIndex = { fg = c.ok }, OilGitStatusWorkingTree = { fg = c.signal },
+	OilGitStatusIndexDeleted = { fg = c.err }, OilGitStatusWorkingTreeDeleted = { fg = c.err },
+	OilGitStatusIndexUntracked = { fg = c.dim }, OilGitStatusWorkingTreeUntracked = { fg = c.dim },
 	BufferLineFill = { bg = c.ink },
 	WhichKeyBorder = { fg = c.rule }, NotifyBackground = { bg = c.ink },
 }

@@ -2,6 +2,7 @@ vim.pack.add({
 	-- Editor & Navigation
 	{ src = "https://github.com/tpope/vim-sleuth" },
 	{ src = "https://github.com/stevearc/oil.nvim.git" },
+	{ src = "https://github.com/refractalize/oil-git-status.nvim" },
 	{ src = "https://github.com/sindrets/diffview.nvim" },
 	{ src = "https://github.com/lewis6991/gitsigns.nvim" },
 	{ src = "https://github.com/heilgar/bookmarks.nvim" },
